@@ -1,0 +1,148 @@
+<!doctype html><html><head><style>html,body{margin:0;background:transparent}canvas{display:block;width:700px;height:470px}</style></head><body><canvas id="c"></canvas><script>
+const reduce = true; const gsap = {ticker:{add(){}}}; const onVisible = () => {};
+const C = { ink: '#2A1A22', paper: '#F6F6F8', accent: '#D7143C', ring: '#F0A9B8' };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeBack = (t) => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const rr = (ctx, x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+  function createShiftViz(canvas) {
+    const ctx = canvas.getContext('2d');
+    const state = { p: reduce ? 1 : 0, appear: reduce ? 1 : 0 };
+    const VW = 700, VH = 470;
+    let W = 1, H = 1, dpr = 1, s = 1, ox = 0, oy = 0, visible = false, rot = 0, last = 0;
+
+    const L3 = Array.from({ length: 12 }, (_, i) => 62 + i * 52.4);
+    const L2 = Array.from({ length: 6 }, (_, i) => (L3[i * 2] + L3[i * 2 + 1]) / 2);
+    const L1 = [0, 1, 2].map((i) => (L2[i * 2] + L2[i * 2 + 1]) / 2);
+    const yA = [44, 152, 268, 384];
+    const pods = [128, 350, 572], leadY = 150, ringY = 338, ringR = 76, topY = 40;
+
+    const E = [];
+    E.push({ ax: 350, ay: yA[0], bx: 350, by: topY, type: 'gen', to: 'gen', lvl: 0, idx: 0 });
+    L1.forEach((x, i) => E.push({ ax: x, ay: yA[1], bx: pods[i], by: leadY, type: 'gen', to: 'gen', lvl: 1, idx: i, pod: i }));
+    L2.forEach((x, i) => {
+      const pod = Math.floor(i / 2), keep = i % 2 === 0;
+      E.push({ ax: x, ay: yA[2], bx: keep ? pods[pod] + 94 : x, by: keep ? 222 : yA[2] + 46, type: i % 3 === 0 ? 'gen' : 'spec', to: keep ? 'spec' : 'out', lvl: 2, idx: i, pod });
+    });
+    L3.forEach((x, i) => E.push({ ax: x, ay: yA[3], type: i % 5 === 1 ? 'gen' : 'spec', to: 'agent', lvl: 3, idx: i, pod: Math.floor(i / 4), slot: i % 4 }));
+    E.forEach((e) => { e.d = 0.1 + (3 - e.lvl) * 0.045 + e.idx * 0.009; });
+
+    function build() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      s = Math.min(W / VW, H / VH); ox = (W - VW * s) / 2; oy = (H - VH * s) / 2;
+    }
+    function person(x, y, filled, alpha, k) {
+      if (alpha <= 0.01) return;
+      const z = 12.5 * k;
+      ctx.globalAlpha = alpha; ctx.lineWidth = 1.7;
+      ctx.fillStyle = filled ? C.ink : C.paper; ctx.strokeStyle = C.ink;
+      ctx.beginPath(); ctx.arc(x, y + z * 0.95, z * 0.86, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - z * 0.5, z * 0.46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    function agent(x, y, alpha, k) {
+      if (alpha <= 0.01) return;
+      const z = 11.5 * k;
+      ctx.globalAlpha = alpha; ctx.lineWidth = 1.9; ctx.strokeStyle = C.accent; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.moveTo(x, y - z); ctx.lineTo(x, y - z - 5 * k); ctx.stroke();
+      rr(ctx, x - z, y - z, z * 2, z * 2, 5.5 * k); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = C.accent;
+      ctx.beginPath(); ctx.arc(x - z * 0.4, y - z * 0.05, 1.9 * k, 0, Math.PI * 2); ctx.arc(x + z * 0.4, y - z * 0.05, 1.9 * k, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y - z - 6 * k, 1.8 * k, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    function elbow(x0, y0, x1, y1, midY, prog) {
+      const pts = [[x0, y0], [x0, midY], [x1, midY], [x1, y1]];
+      let total = 0; const lens = [];
+      for (let i = 0; i < 3; i++) { const l = Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]); lens.push(l); total += l; }
+      let left = total * prog;
+      ctx.beginPath(); ctx.moveTo(x0, y0);
+      for (let i = 0; i < 3 && left > 0; i++) {
+        const t = Math.min(1, left / (lens[i] || 1));
+        ctx.lineTo(lerp(pts[i][0], pts[i + 1][0], t), lerp(pts[i][1], pts[i + 1][1], t));
+        left -= lens[i];
+      }
+      ctx.stroke();
+    }
+    function draw() {
+      const p = state.p, ap = state.appear;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * ox, dpr * oy);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const cA = (1 - clamp(p / 0.26)) * clamp(ap * 1.3 - 0.2);
+      const cB = clamp((p - 0.6) / 0.32);
+
+      if (cA > 0.01) {
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3; ctx.globalAlpha = 0.55 * cA;
+        const drawP = clamp(ap * 1.6);
+        L1.forEach((x) => elbow(350, yA[0] + 22, x, yA[1] - 22, (yA[0] + yA[1]) / 2 + 6, drawP));
+        L2.forEach((x, i) => elbow(L1[Math.floor(i / 2)], yA[1] + 22, x, yA[2] - 22, (yA[1] + yA[2]) / 2 + 6, drawP));
+        L3.forEach((x, i) => elbow(L2[Math.floor(i / 2)], yA[2] + 22, x, yA[3] - 22, (yA[2] + yA[3]) / 2 + 6, drawP));
+        ctx.globalAlpha = 1;
+      }
+      if (cB > 0.01) {
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.6;
+        pods.forEach((x) => elbow(350, topY + 22, x, leadY - 22, (topY + leadY) / 2 + 6, cB));
+        pods.forEach((x) => {
+          elbow(x, leadY + 22, x, ringY - ringR, leadY + 40, cB);
+          ctx.beginPath(); ctx.moveTo(x + 14, leadY + 6);
+          const ex = lerp(x + 14, x + 94, clamp(cB * 2)), ey = lerp(leadY + 6, 202, clamp(cB * 2 - 1));
+          ctx.lineTo(ex, leadY + 6); if (cB > 0.5) ctx.lineTo(x + 94, ey); ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = C.ring; ctx.lineWidth = 1.8;
+        pods.forEach((x) => { ctx.beginPath(); ctx.arc(x, ringY, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * cB); ctx.stroke(); });
+      }
+
+      E.forEach((e) => {
+        const q = easeIO(clamp((p - e.d) / 0.52));
+        let bx = e.bx, by = e.by;
+        if (e.to === 'agent') {
+          const a = rot + e.slot * (Math.PI / 2) + e.pod * 0.7 - Math.PI / 4;
+          bx = pods[e.pod] + Math.cos(a) * ringR; by = ringY + Math.sin(a) * ringR;
+        }
+        const x = lerp(e.ax, bx, q), y = lerp(e.ay, by, q) - Math.sin(Math.PI * q) * (e.to === 'agent' ? 18 : 8);
+        const show = clamp(ap * 1.9 - e.lvl * 0.3);
+        const pop = easeBack(show);
+        if (e.to === 'agent') {
+          const m = clamp((q - 0.35) / 0.4);
+          person(x, y, e.type === 'gen', (1 - m) * show, pop * (1 - m * 0.25));
+          agent(x, y, m, 0.8 + 0.2 * m);
+        } else if (e.to === 'out') {
+          const o = 1 - clamp(q * 1.5);
+          person(x, y, e.type === 'gen', o * show, pop * (0.6 + 0.4 * o));
+        } else {
+          const filled = e.to === 'gen' ? true : (q < 0.5 ? e.type === 'gen' : false);
+          person(x, y, filled, show, pop);
+        }
+      });
+    }
+    function step() {
+      const now = performance.now() / 1000, dt = Math.min(0.05, now - last || 0.016);
+      last = now;
+      rot += dt * 0.32 * clamp((state.p - 0.7) / 0.3);
+      draw();
+    }
+    build();
+    if (reduce) draw();
+    else { gsap.ticker.add(() => { if (visible) step(); }); onVisible(canvas, (v) => { visible = v; }); }
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 120); });
+    return { state, rebuild: () => { build(); draw(); } };
+  }
+
+window.viz = createShiftViz(document.getElementById('c'));
+</script></body></html>

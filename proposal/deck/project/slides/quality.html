@@ -1,0 +1,33 @@
+<section id="quality">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 05 · Transformation and load</p><p class="crit">Evaluation criterion · 20 points</p></div>
+<h2 class="h1">Data quality management</h2>
+<p class="sub">A record that fails a rule is quarantined with a reason and resolved by a named person.</p>
+</div>
+<div class="g5" style="gap:16px">
+<div class="card tight"><p class="k ink">Completeness</p><p class="s">every interval present</p></div>
+<div class="card tight"><p class="k ink">Timeliness</p><p class="s">metering by 06:00 on D+1</p></div>
+<div class="card tight"><p class="k ink">Validity</p><p class="s">prices between R 0 and the cap</p></div>
+<div class="card tight"><p class="k ink">Consistency</p><p class="s">declared against metered</p></div>
+<div class="card tight"><p class="k ink">Uniqueness</p><p class="s">one version per offer</p></div>
+</div>
+<div class="row" style="gap:24px; margin-top:22px; flex:1">
+<div class="card" style="width:1000px; padding:18px 30px; gap:0">
+<p class="k mute" style="padding:6px 0 10px">Quarantine</p>
+<div style="padding:12px 0; border-top:1px solid #E2E2E8"><div class="row" style="gap:14px; align-items:center"><p class="chip">Q-0412</p><p class="h3s" style="font-size:26px">LCE-3 meter read, 03:30</p><p class="pill amber">−12.4 MWh</p><div class="f1"></div><p class="pill good">Resolved</p></div><p class="s" style="margin-top:6px">Negative generation fails validity. Marked estimated, corrected read requested.</p></div>
+<div style="padding:12px 0; border-top:1px solid #E2E2E8"><div class="row" style="gap:14px; align-items:center"><p class="chip">Q-0411</p><p class="h3s" style="font-size:26px">Credit cover upload, row 14</p><p class="pill amber">P-0O7</p><div class="f1"></div><p class="pill good">Resolved</p></div><p class="s" style="margin-top:6px">Letter O typed for zero. Matched to P-007 at 0.98, with the analyst’s reason.</p></div>
+<div style="padding:12px 0; border-top:1px solid #E2E2E8"><div class="row" style="gap:14px; align-items:center"><p class="chip">Q-0409</p><p class="h3s" style="font-size:26px">Outage notice, return time</p><p class="pill amber">read at 0.91</p><div class="f1"></div><p class="pill">With analyst</p></div><p class="s" style="margin-top:6px">Hand-corrected on the PDF. A person confirms it against the document.</p></div>
+</div>
+<div class="card hot" style="flex:1; padding:26px 32px; gap:12px">
+<p class="k">Reconciliation · 13 Jul</p>
+<p class="num c" style="font-size:72px">−1 635 MWh</p>
+<p class="s" style="color:#454049">Settled energy against metered energy: 0.31%, outside the 0.25% tolerance.</p>
+<div class="rule" style="background:#F0A9B8; margin:6px 0"></div>
+<p class="t" style="font-size:24px; color:#17090C">The gap is KST-2: about 545 MW for three hours with no schedule. It becomes evidence in Case 0047.</p>
+</div>
+</div>
+<p class="foot">13 · ntell.ai · Confidential</p>
+<p class="src">The original record always stays in the raw zone</p>
+<aside>Quality rules run on five dimensions: completeness, timeliness, validity, consistency and uniqueness. A record that fails is held in quarantine for a person to decide, never corrected silently. Here a negative meter read, a mistyped participant code and a low-confidence field from a PDF; each is resolved with a written reason, and the original stays in the raw zone. Reconciliation runs against the source systems’ own control totals, so the hub never marks its own work. On 13 July settlement and metering differ by 1 635 MWh, outside tolerance. The gap is exactly the energy KST-2 produced while declared out, with no schedule to settle against, so a data check becomes evidence.</aside>
+</section>

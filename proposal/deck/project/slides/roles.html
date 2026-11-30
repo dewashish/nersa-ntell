@@ -1,0 +1,35 @@
+<section id="roles">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 09 · Security</p><p class="crit">Evaluation criterion · 10 points</p></div>
+<h2 class="h1">Role-based access</h2>
+<p class="sub">The same data, filtered to what each role is permitted to see.</p>
+</div>
+<div class="body" style="gap:32px">
+<div class="card" style="width:1080px; padding:10px 30px; gap:0">
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:12px 0; border-bottom:1px solid #D1D1DA"><p class="k mute">What they see</p><p class="k ink">Analyst</p><p class="k ink">Board</p><p class="k ink">Licensee</p><p class="k ink">Auditor</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0; border-bottom:1px solid #E2E2E8"><p class="h3s" style="font-size:24px">Market prices</p><p class="s" style="color:#15603A; font-weight:600">Full</p><p class="s">Summary</p><p class="s">Public only</p><p class="s">Read</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0; border-bottom:1px solid #E2E2E8"><p class="h3s" style="font-size:24px">Offers by participant</p><p class="s" style="color:#15603A; font-weight:600">Full</p><p class="s">Summary</p><p class="s">Own only</p><p class="s">Read</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0; border-bottom:1px solid #E2E2E8"><p class="h3s" style="font-size:24px">Investigation cases</p><p class="s" style="color:#15603A; font-weight:600">Full</p><p class="s">Status</p><p class="s" style="color:#A29EA9">None</p><p class="s">Read</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0; border-bottom:1px solid #E2E2E8"><p class="h3s" style="font-size:24px">Evidence bundles</p><p class="s" style="color:#15603A; font-weight:600">Full</p><p class="s" style="color:#A29EA9">None</p><p class="s" style="color:#A29EA9">None</p><p class="s">Read</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0; border-bottom:1px solid #E2E2E8"><p class="h3s" style="font-size:24px">Agent drafts and approvals</p><p class="s" style="color:#15603A; font-weight:600">Full</p><p class="s" style="color:#A29EA9">None</p><p class="s" style="color:#A29EA9">None</p><p class="s">Read</p></div>
+<div style="display:grid; grid-template-columns:360px repeat(4, 1fr); padding:14px 0"><p class="h3s" style="font-size:24px">Audit log</p><p class="s">Own actions</p><p class="s" style="color:#A29EA9">None</p><p class="s" style="color:#A29EA9">None</p><p class="s" style="color:#15603A; font-weight:600">Full</p></div>
+</div>
+<div class="f1 col" style="gap:16px">
+<div class="card" style="gap:8px">
+<p class="k">Two-factor sign-in</p>
+<div class="row" style="gap:24px; align-items:center"><p class="m" style="font-size:72px; line-height:1; color:#17090C">47</p><p class="s f1" style="color:#454049">Approve on the phone and type the number shown. A password alone is never enough.</p></div>
+</div>
+<div class="card" style="gap:6px">
+<p class="k">Audit log</p>
+<p class="m" style="font-size:24px">07:12 · Sign-in, MFA</p>
+<p class="m" style="font-size:24px">07:42 · Agent screen run</p>
+<p class="m" style="font-size:24px">09:58 · Bundle sealed</p>
+<p class="s">Append-only. Nobody can edit it, including the agent.</p>
+</div>
+</div>
+</div>
+<p class="foot">31 · ntell.ai · Confidential</p>
+<p class="src">Proposed role model, enforced by Entra ID and row-level security</p>
+<aside>The same data, seen four ways. An analyst has full working access. A Board member sees prices and offers in summary and case status, never evidence or participant-level detail. A licensee sees public market data and its own submissions only; every other participant is filtered out at the dataset. An auditor can read everything, including the full audit log, and change nothing. The filter is applied where the data is read, so it holds in reports, in answers from AVA and in exports. Sign-in is two-factor with number matching, and every action, including the agent’s, lands in an append-only audit log. The role model is a proposal, agreed with NERSA in design.</aside>
+</section>

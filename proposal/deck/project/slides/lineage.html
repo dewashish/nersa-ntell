@@ -1,0 +1,26 @@
+<section id="lineage">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 06 · Central data hub</p><p class="crit">Evaluation criterion · 20 points</p></div>
+<h2 class="h1">Data lineage and audit trail</h2>
+<p class="sub">Any figure on a report can be traced back to the raw record and the call that collected it.</p>
+</div>
+<div class="row" style="gap:12px; align-items:stretch">
+<div class="card ink" style="width:290px; padding:22px 24px; gap:8px"><p class="k" style="color:#FF7A8E">Report</p><p class="num" style="font-size:48px">R 4 250</p><p class="s" style="color:#CFC3C8">System price, 13 Jul 18:30, on the Board view</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:20px; background:#A29EA9; align-self:center"></x-shape>
+<div class="card" style="width:272px; padding:22px 24px; gap:8px"><p class="k">Curated</p><p class="h3s" style="font-size:26px">Prices and results</p><p class="s">interval 18:30, certified 9 Jul, no corrections</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:20px; background:#A29EA9; align-self:center"></x-shape>
+<div class="card" style="width:272px; padding:22px 24px; gap:8px"><p class="k plum">Staging</p><p class="h3s" style="font-size:26px">Validated row</p><p class="s">six rules passed, loaded 21 s after clearing</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:20px; background:#A29EA9; align-self:center"></x-shape>
+<div class="card" style="width:272px; padding:22px 24px; gap:8px"><p class="k mute">Raw</p><p class="h3s" style="font-size:26px">File and hash</p><p class="s">results_183000.json</p><p class="m mute">a41c7e09b2d8…</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:20px; background:#A29EA9; align-self:center"></x-shape>
+<div class="card" style="flex:1; padding:22px 24px; gap:8px"><p class="k mute">Source</p><p class="h3s" style="font-size:26px">API call</p><p class="m">GET /v1/results</p><p class="s">200 · 18:30:21 · mutual TLS</p></div>
+</div>
+<div class="g3" style="gap:24px; margin-top:32px">
+<div class="card"><p class="h3s">Evidence that holds</p><p class="s" style="color:#454049">The raw record and its hash are what an appeal will test, and they never change.</p></div>
+<div class="card"><p class="h3s">Corrections never overwrite</p><p class="s" style="color:#454049">A correction is a new version with a named person and a reason. The original stays.</p></div>
+<div class="card"><p class="h3s">The same trace in Purview</p><p class="s" style="color:#454049">In delivery the lineage is held in Microsoft Purview, with labels and retention.</p></div>
+</div>
+<p class="foot">15 · ntell.ai · Confidential</p>
+<aside>Lineage, on the number that matters most in the story: the R 4 250 system price at 18:30. From the Board view, one step leads to the curated row in Prices and results; from there to the validated staging row and the rules it passed; then to the raw file exactly as received, with its SHA-256 hash; and finally to the API call that fetched it, with its time and the identity it used. In the product, Trace the price walks this chain. No number on any NERSA report is more than one step from its source, and nothing in the chain can be changed without leaving a trace.</aside>
+</section>

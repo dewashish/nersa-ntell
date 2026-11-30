@@ -1,0 +1,6 @@
+prev/
+__pycache__/
+.DS_Store
+.vercel/
+.env*.local
+prototype/out/

@@ -1,0 +1,39 @@
+<section id="transform">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 05 · Transformation and load</p><p class="crit">Evaluation criterion · 20 points</p></div>
+<h2 class="h1">Transformation and load</h2>
+<p class="sub">Every source format is validated, standardised and loaded as the same standard record.</p>
+</div>
+<div class="row" style="gap:24px; align-items:stretch">
+<div class="card" style="width:500px; padding:20px 26px; gap:12px">
+<p class="k mute">The same outage, as sources send it</p>
+<div><p class="s">API · JSON</p><p class="m">{"unit":"KST2","avail_mw":0, "from":"2027-07-13T15:30Z"}</p></div>
+<div><p class="s">File · CSV</p><p class="m">KST2;HH 36;0,0;F; KESTREL POWER PTY LTD</p></div>
+<div><p class="s">Document · PDF</p><p class="m">Unit KST2 … 0,6 GW … 13/07/2027 17h30</p></div>
+<div><p class="s">Manual · Excel</p><p class="m">Kestrel | KST 2 | 13-Jul-27 | 17:30 | 600</p></div>
+</div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D7143C; align-self:center"></x-shape>
+<div class="col" style="width:400px; gap:12px; justify-content:center">
+<div class="row" style="gap:16px; align-items:center"><div class="mark">1</div><div><p class="h3s" style="font-size:26px">Validate</p><p class="s">schema, types, hashes</p></div></div>
+<div class="row" style="gap:16px; align-items:center"><div class="mark">2</div><div><p class="h3s" style="font-size:26px">Standardise</p><p class="s">units, time, codes</p></div></div>
+<div class="row" style="gap:16px; align-items:center"><div class="mark">3</div><div><p class="h3s" style="font-size:26px">Conform</p><p class="s">one key per participant</p></div></div>
+<div class="row" style="gap:16px; align-items:center"><div class="mark c">4</div><div><p class="h3s" style="font-size:26px">Quality gate</p><p class="s">pass, or quarantine</p></div></div>
+<div class="row" style="gap:16px; align-items:center"><div class="mark">5</div><div><p class="h3s" style="font-size:26px">Load</p><p class="s">with lineage to the raw record</p></div></div>
+</div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D7143C; align-self:center"></x-shape>
+<div class="card ink" style="width:548px; padding:22px 28px; gap:10px">
+<p class="k" style="color:#FF7A8E">One standard record</p>
+<p class="m" style="color:#F1E9EC; line-height:1.4">participant_id&#160;&#160;P-007<br>resource_id&#160;&#160;&#160;&#160;&#160;KST-2<br>interval_start&#160;&#160;17:30 SAST<br>declared_mw&#160;&#160;&#160;&#160;&#160;0<br>affected_mw&#160;&#160;&#160;&#160;&#160;600<br>outage_type&#160;&#160;&#160;&#160;&#160;FORCED<br>source&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;outage_notice_pdf<br>raw_ref&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;ON-0713-044.pdf<br>quality&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;PASS</p>
+</div>
+</div>
+<div class="row" style="gap:14px; margin-top:22px; align-items:center; flex-wrap:wrap">
+<p class="k mute" style="margin-right:6px">Rules applied</p>
+<p class="chip">Kestrel Power (Pty) Ltd → P-007</p>
+<p class="chip">KST2 → KST-2</p>
+<p class="chip">HH 36 → 17:30 SAST</p>
+<p class="chip">0,6 GW → 600 MW</p>
+</div>
+<p class="foot">12 · ntell.ai · Confidential</p>
+<aside>Transformation, shown on one record. The same KST-2 outage arrives four ways: as JSON from an API, as a CSV line, as text read from a PDF and as a row in a spreadsheet. Each goes through the same five steps: validated against its schema and hash, standardised for units, time and codes, conformed to one key per participant and resource, passed through the quality gate, and loaded with a pointer back to its raw record. All four come out as the identical standard record on the right. Point to the rules: the company name becomes P-007, KST2 becomes KST-2, half-hour 36 becomes 17:30 South African time, and 0,6 GW becomes 600 MW.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="security">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 09 · Security</p><p class="crit">Evaluation criterion · 10 points</p></div>
+<h2 class="h1">Security controls</h2>
+<p class="sub">Controls across identity, data, infrastructure and operations, hosted in South Africa.</p>
+</div>
+<div class="g4" style="gap:16px">
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">01</p><p class="h3s" style="font-size:24px">Physical</p></div><p class="s">Microsoft-operated datacentres in South Africa</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">02</p><p class="h3s" style="font-size:24px">Continuity</p></div><p class="s">Paired-region recovery; tested playbooks</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">03</p><p class="h3s" style="font-size:24px">Configuration</p></div><p class="s">Infrastructure as code; policy baselines</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">04</p><p class="h3s" style="font-size:24px">Encryption</p></div><p class="s">AES-256 at rest, TLS in transit, NERSA-held keys</p></div>
+<div class="card tight hot"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">05</p><p class="h3s" style="font-size:24px">Access and logging</p></div><p class="s" style="color:#454049">Least privilege; every access logged</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">06</p><p class="h3s" style="font-size:24px">Network</p></div><p class="s">Private endpoints, firewalls, Sentinel, Defender</p></div>
+<div class="card tight hot"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">07</p><p class="h3s" style="font-size:24px">Identity</p></div><p class="s" style="color:#454049">Entra ID roles and conditional access</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">08</p><p class="h3s" style="font-size:24px">POPIA and PAIA</p></div><p class="s">Purview classification, labels, retention</p></div>
+<div class="card tight hot"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">09</p><p class="h3s" style="font-size:24px">Two-factor sign-in</p></div><p class="s" style="color:#454049">MFA with number matching, every user</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">10</p><p class="h3s" style="font-size:24px">Interception</p></div><p class="s">TLS 1.2 or later; mutual TLS to licensees</p></div>
+<div class="card tight"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">11</p><p class="h3s" style="font-size:24px">Cloud guidelines</p></div><p class="s">NERSA’s guidelines mapped control by control</p></div>
+<div class="card tight hot"><div class="row" style="gap:12px; align-items:baseline"><p class="m crim">12</p><p class="h3s" style="font-size:24px">Full audit log</p></div><p class="s" style="color:#454049">User, system and agent actions, immutable</p></div>
+</div>
+<div class="band" style="margin-top:16px">
+<p class="k" style="color:#FF7A8E; white-space:nowrap">Residency</p>
+<p class="t" style="font-size:24px; color:#F1E9EC">South Africa North for production, South Africa West for recovery. No data leaves South Africa without NERSA’s approval. NERSA owns every record and output.</p>
+</div>
+<p class="foot">30 · ntell.ai · Confidential</p>
+<p class="src">Highlighted: working in the product today</p>
+<aside>Each of NERSA’s minimum security requirements maps to a specific control, built in from the first sprint. The four highlighted are working in the product today: access logging, role-based identity, two-factor sign-in and the full audit log, which records every user, system and agent action as it happens. The others are Azure configuration and are evidenced on the live services: Microsoft-operated datacentres in South Africa, paired-region recovery, infrastructure as code, encryption with keys held by NERSA, private networking with Sentinel and Defender, Purview for POPIA, mutual TLS to licensees, and NERSA’s cloud computing guidelines mapped control by control. All production and backup data stays in South Africa.</aside>
+</section>

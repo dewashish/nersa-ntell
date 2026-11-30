@@ -1,0 +1,49 @@
+<section id="architecture">
+<img class="logo" src="/_blob/b19bfb037586a866a0f7fc4f49ab0e6d" alt="ntell.ai">
+<div class="head">
+<div class="eyerow"><p class="eyebrow">// 03 · Proposed solution</p></div>
+<h2 class="h1">Solution architecture</h2>
+<p class="sub">From source systems to the Board, hosted on Microsoft Azure in South Africa.</p>
+</div>
+<div style="position:relative; width:1664px; height:480px">
+<div class="row" style="gap:63px; height:480px">
+<div class="card" style="width:340px; padding:24px 26px">
+<p class="k">Sources</p>
+<p class="s" style="color:#454049; line-height:1.38">Trading platform · Market Operator · System Operator · Balancing · Network constraints · Transparency · Settlement · Prudential · Metering · Outage notices · Participant reports · Market Code · Manual uploads</p>
+</div>
+<div class="card" style="width:250px; padding:24px 26px">
+<p class="k">Ingest</p>
+<p class="h3s" style="font-size:26px">APIs</p><p class="h3s" style="font-size:26px">Event streams</p><p class="h3s" style="font-size:26px">SFTP files</p><p class="h3s" style="font-size:26px">Document reading</p><p class="h3s" style="font-size:26px">Controlled upload</p>
+<div class="f1"></div><p class="s">Every landing sealed with a hash</p>
+</div>
+<div class="card" style="width:320px; padding:24px 26px; gap:12px">
+<p class="k">Central hub</p>
+<div style="background:#17090C; border-radius:10px; padding:14px 18px"><p class="h3s" style="font-size:26px; color:#F4EEF0">Curated</p><p class="s" style="color:#CFC3C8">Certified datasets</p></div>
+<div style="background:#F3EDF6; border-radius:10px; padding:14px 18px"><p class="h3s" style="font-size:26px">Staging</p><p class="s">Validated, versioned</p></div>
+<div style="background:#EAEAEF; border-radius:10px; padding:14px 18px"><p class="h3s" style="font-size:26px">Raw</p><p class="s">Append-only, hashed</p></div>
+</div>
+<div class="card" style="width:250px; padding:24px 26px">
+<p class="k">Analyse</p>
+<p class="h3s" style="font-size:26px">Surveillance screens</p><p class="h3s" style="font-size:26px">AVA analyst agent</p><p class="h3s" style="font-size:26px">Market analytics</p><p class="h3s" style="font-size:26px">Re-clear and cost</p>
+</div>
+<div class="card hot" style="width:250px; padding:24px 26px">
+<p class="k">Act</p>
+<p class="h3s" style="font-size:26px">Alerts and cases</p><p class="h3s" style="font-size:26px">Evidence bundles</p><p class="h3s" style="font-size:26px">Reports and Board</p><p class="h3s" style="font-size:26px">NERSA systems</p>
+</div>
+</div>
+<svg aria-label="Data flows from sources through ingestion and the hub to analysis and action" width="1664" height="480" viewBox="0 0 1664 480" style="position:absolute; left:0; top:0">
+<g stroke="#A29EA9" stroke-width="2.5" stroke-linecap="round"><path d="M348 240H386"/><path d="M661 240H699"/><path d="M1044 240H1082"/><path d="M1357 240H1395"/></g>
+<g fill="#A29EA9"><path d="M386 232L398 240L386 248Z"/><path d="M699 232L711 240L699 248Z"/><path d="M1082 232L1094 240L1082 248Z"/><path d="M1395 232L1407 240L1395 248Z"/></g>
+<circle cx="348" cy="240" r="6" fill="#D7143C"></circle>
+<circle cx="661" cy="240" r="6" fill="#D7143C"></circle>
+<circle cx="1044" cy="240" r="6" fill="#D7143C"></circle>
+<circle cx="1357" cy="240" r="6" fill="#D7143C"></circle>
+</svg>
+</div>
+<div class="band" style="margin-top:20px">
+<p class="k" style="color:#FF7A8E; white-space:nowrap">Every layer</p>
+<p class="t" style="font-size:24px; color:#F1E9EC">Entra ID sign-in and roles · Purview lineage, labels and retention · Defender and Sentinel · keys held by NERSA · South Africa North, recovery in South Africa West</p>
+</div>
+<p class="foot">07 · ntell.ai · Confidential</p>
+<aside>The big picture before the detail. Every SAWEM source comes in through the channel it supports: APIs, event streams, files, documents read by a model, and controlled manual uploads. Every landing is sealed with a hash in the raw zone. Data moves through staging into curated, certified datasets, which are the only data that screens, AVA, analytics and reports may read. Findings become alerts, cases, evidence bundles and Board figures, and flow into NERSA’s own systems. Security and governance run across every layer, in NERSA’s own Azure tenant in South Africa, with NERSA holding the keys.</aside>
+</section>
